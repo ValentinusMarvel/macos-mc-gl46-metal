@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" role="img" aria-label="Discussions #8">
-  <rect x="2" y="5" width="276" height="57" rx="12" fill="#C8BEA9"/>
-  <rect x="2" y="2" width="276" height="55" rx="12" fill="#FCF9F3" stroke="#D2C9B6" stroke-width="1.2"/>
-  <rect x="14" y="15" width="5" height="27" rx="2.5" fill="#0D9488"/>
-  <text x="30" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181615">Discussions #8</text>
-  <text x="30" y="45" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#57534E">Submit M1-M4 data</text>
+  <defs>
+    <linearGradient id="kc-discussions-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FCF9F3"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="6" width="276" height="56" rx="12" fill="#C4B9A3"/>
+  <rect x="2" y="2" width="276" height="54" rx="11.5" fill="url(#kc-discussions-light)" stroke="#CFC5B2" stroke-width="1.2"/>
+  <rect x="3.5" y="3.5" width="273" height="51" rx="10" fill="none" stroke="#FFFFFF" stroke-width="0.7" opacity="0.7"/>
+  <rect x="14" y="14" width="5" height="29" rx="2.5" fill="#0F877D"/>
+  <text x="30" y="27.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181615">Discussions #8</text>
+  <text x="30" y="45" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" fill="#57534E">Submit M1-M4 data</text>
+  <path d="M 254 27 L 260 32 L 254 37" fill="none" stroke="#78716C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
