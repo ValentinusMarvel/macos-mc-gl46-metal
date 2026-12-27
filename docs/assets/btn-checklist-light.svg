@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" role="img" aria-label="Phase 0 Checklist">
+  <rect x="2" y="5" width="276" height="57" rx="12" fill="#C8BEA9"/>
+  <rect x="2" y="2" width="276" height="55" rx="12" fill="#FCF9F3" stroke="#D2C9B6" stroke-width="1.2"/>
+  <rect x="14" y="15" width="5" height="27" rx="2.5" fill="#E85D17"/>
+  <text x="30" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181615">Phase 0 Checklist</text>
+  <text x="30" y="45" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" fill="#57534E">0A, 0B, 0C protocol</text>
+</svg>

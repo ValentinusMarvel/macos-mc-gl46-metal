@@ -4,7 +4,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg">
-    <img alt="macos-mc-gl46-metal: OpenGL 4.6 and native Metal on Apple Silicon" src="docs/assets/hero-light.svg" width="100%">
+    <img alt="macos-mc-gl46-metal animated M4 optical bench" src="docs/assets/hero-light.svg" width="100%">
   </picture>
 </a>
 
@@ -17,14 +17,37 @@
 [![Platform](https://img.shields.io/badge/platform-macOS%20Apple%20Silicon-black.svg)](docs/BASELINE_GL41.md)
 [![Target](https://img.shields.io/badge/target-NeoForge%201.21.1-orange.svg)](docs/BASELINE_GL41.md)
 
-<p>
-  <a href="#ground-truth-on-apple-opengl-41">Baseline</a> &middot;
-  <a href="#rendering-paths-under-evaluation">Pipeline</a> &middot;
-  <a href="#scope-beyond-minecraft">Beyond Minecraft</a> &middot;
-  <a href="#roadmap">Roadmap</a> &middot;
-  <a href="#quickstart-phase-0">Quickstart</a> &middot;
-  <a href="#documentation">Docs</a> &middot;
-  <a href="https://github.com/ValentinusMarvel/macos-mc-gl46-metal/discussions/8">Discussions</a>
+<br>
+
+<p align="center">
+  <a href="docs/PHASE0_BENCHMARK_CHECKLIST.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/btn-checklist-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="docs/assets/btn-checklist-light.svg">
+      <img alt="Phase 0 Checklist" src="docs/assets/btn-checklist-light.svg" width="24%">
+    </picture>
+  </a>&nbsp;
+  <a href="docs/BASELINE_GL41.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/btn-baseline-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="docs/assets/btn-baseline-light.svg">
+      <img alt="GL 4.1 Baseline" src="docs/assets/btn-baseline-light.svg" width="24%">
+    </picture>
+  </a>&nbsp;
+  <a href="docs/APPLE_SILICON_GOTCHAS.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/btn-gotchas-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="docs/assets/btn-gotchas-light.svg">
+      <img alt="Apple Silicon Gotchas" src="docs/assets/btn-gotchas-light.svg" width="24%">
+    </picture>
+  </a>&nbsp;
+  <a href="https://github.com/ValentinusMarvel/macos-mc-gl46-metal/discussions/8">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/btn-discussions-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="docs/assets/btn-discussions-light.svg">
+      <img alt="Discussions #8" src="docs/assets/btn-discussions-light.svg" width="24%">
+    </picture>
+  </a>
 </p>
 
 </div>
@@ -38,9 +61,9 @@ This repository benchmarks OpenGL 4.6 (`Mesa Zink + KosmicKrisp` and `GLA`) agai
 ## Ground truth on Apple OpenGL 4.1
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/baseline-telemetry-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/baseline-telemetry-light.svg">
-  <img alt="Mac mini M4 Apple OpenGL 4.1 telemetry panel" src="docs/assets/baseline-telemetry-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dynamometer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/dynamometer-light.svg">
+  <img alt="Apple OpenGL 4.1 bottleneck dynamometer" src="docs/assets/dynamometer-light.svg" width="100%">
 </picture>
 
 <details>
@@ -70,9 +93,9 @@ Full workload specifications and config values live in [docs/BASELINE_GL41.md](d
 ## Rendering paths under evaluation
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/pipeline-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/pipeline-light.svg">
-  <img alt="Signal path schematic comparing 0A, 0B, 0C, and Phase 2-3 native Metal bridge" src="docs/assets/pipeline-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/switchboard-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/switchboard-light.svg">
+  <img alt="Four-channel graphics routing patchbay" src="docs/assets/switchboard-light.svg" width="100%">
 </picture>
 
 Every test changes a single variable inside an APFS Copy-on-Write clone (`create-oss-lab`) after a 60-second warm-up window. Daily instances stay untouched.
@@ -98,7 +121,7 @@ Game-specific integration stays isolated inside `mod/`.
 
 | Stage | Status | Focus | Tracking |
 | :--- | :--- | :--- | :--- |
-| Phase 0 | Active | Isolated single-variable benchmarks for `0A` (Apple GL 4.1), `0B` (`GLA`), and `0C` (`Mesa Zink + KosmicKrisp`). | [#4](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/issues/4) &middot; [#5](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/issues/5) &middot; [#6](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/issues/6) &middot; [#7](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/issues/7) |
+| Phase 0 | Active | Isolated single-variable benchmarks for `0A` (Apple GL 4.1), `0B` (`GLA`), and `0C` (`Mesa Zink + KosmicKrisp`). | [#4](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/issues/4) / [#5](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/issues/5) / [#6](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/issues/6) / [#7](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/issues/7) |
 | Phase 1 (`v0.1`) | Planned | Package the strongest OpenGL 4.6 launch wrapper/build recipe and publish `harness/` as a repeatable M1-M4 kit. | [Milestones](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/milestones) |
 | Phase 2 (`v0.2 - v0.3`) | Planned | Build a targeted `C++/Obj-C++` or `Rust` + Metal + Java 21 FFM/JNI bridge for the top hotspot remaining after Phase 1. | [Milestones](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/milestones) |
 | Phase 3 (`v0.4+`) | Planned | Ship a native Metal instancing backend or submit compatibility fixes upstream to `KosmicKrisp`, `Mesa Zink`, or `GLA`. | [Milestones](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/milestones) |
