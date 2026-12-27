@@ -1,6 +1,8 @@
 # macos-mc-gl46-metal
 
 [![CI](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/actions/workflows/ci.yml/badge.svg)](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/actions/workflows/codeql.yml/badge.svg)](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ValentinusMarvel/macos-mc-gl46-metal/badge)](https://scorecard.dev/viewer/?uri=github.com/ValentinusMarvel/macos-mc-gl46-metal)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%20Apple%20Silicon-black.svg)](docs/BASELINE_GL41.md)
 [![Target](https://img.shields.io/badge/target-Minecraft%201.21.1%20%7C%20NeoForge-orange.svg)](docs/BASELINE_GL41.md)
@@ -43,16 +45,30 @@ Phase 2-3 (driven by Phase 0-1 profiles):
   Measured hotspot (buffer uploads / instancing) -> Java 21 FFM/JNI -> Native Metal (C++/Obj-C++ or Rust)
 ```
 
+## Scope beyond Minecraft
+
+Modded Minecraft (`NeoForge 1.21.1 + Create + Sodium + Iris + Colorwheel`) is the stress-test workload because a dense factory with shaders hits buffer uploads, instancing, shader compilation, and JVM-to-Metal synchronization at the same time. The core layers stay decoupled from game-specific code so systems and graphics engineers can reuse them directly:
+
+| Layer | Reusability outside Minecraft |
+| :--- | :--- |
+| `runtime/` (`Mesa Zink + KosmicKrisp`) | OpenGL 4.3-4.6 launch recipes and Vulkan 1.4 ICD configs for emulators, CAD/scientific viewers, shader tools, and indie GL games on Mac M1-M4. |
+| `native/` (Metal + Java 21 FFM/JNI) | Unified-memory buffer upload and `CAMetalLayer`/`IOSurface` patterns applicable to JVM graphics frameworks (LibGDX, jMonkeyEngine, Processing). |
+| `harness/` (Apple Silicon telemetry) | Standalone `IOAccelerator`, memory, swap, thermal, and JFR capture tooling for any macOS JVM or graphics workload. |
+| Upstream patches (Phase 3) | Any GLSL, resource-limit, or surface fix filed against `Mesa Zink` or `KosmicKrisp` benefits every macOS OpenGL/Vulkan application. |
+
+Game-specific integration stays isolated inside `mod/`.
+
 ## Monorepo layout
 
 ```text
 .
-|-- .github/     # CI workflows, PR auto-labeler, Dependabot, Issue/PR forms, CODEOWNERS
+|-- .github/     # CI, CodeQL, OpenSSF Scorecard, Dependency Review, labeler, templates, release config
 |-- harness/     # macOS telemetry collector, remote SSH runner, APFS CoW lab cloner, hygiene check
 |-- runtime/     # Safe Apple Silicon JVM wrapper template and Mesa Zink + KosmicKrisp notes
 |-- native/      # Planned Phase 2-3 native Metal interop layer (C++/Obj-C++ or Rust + FFM/JNI)
 |-- mod/         # Planned Phase 2-3 NeoForge 1.21.1 client diagnostic and bridge loader mod
-`-- docs/        # Architecture, GL 4.1 baseline, Phase 0 checklist, and Apple Silicon gotchas
+|-- tests/       # Standard-library unit tests for harness/ scripts
+`-- docs/        # Architecture, GL 4.1 baseline, Phase 0 checklist, gotchas, and glossary
 ```
 
 ## Roadmap
@@ -83,10 +99,11 @@ Phase 2-3 (driven by Phase 0-1 profiles):
    ```bash
    python3 harness/scripts/run_remote_bench.py --mode bench --label exp0a_apple_gl41 --jfr-seconds 10
    ```
-5. Check repository privacy and formatting before opening a pull request:
+5. Run hygiene checks and the unit test suite before opening a pull request:
    ```bash
-   python3 harness/scripts/check_repo_hygiene.py
+   make check
    ```
+   (Equivalent without `make`: `python3 harness/scripts/check_repo_hygiene.py` and `python3 -m unittest discover -s tests -v`.)
 
 Follow [docs/PHASE0_BENCHMARK_CHECKLIST.md](docs/PHASE0_BENCHMARK_CHECKLIST.md) for the exact control rules across `0A`, `0B`, and `0C`.
 
@@ -96,6 +113,7 @@ Follow [docs/PHASE0_BENCHMARK_CHECKLIST.md](docs/PHASE0_BENCHMARK_CHECKLIST.md) 
 - [docs/BASELINE_GL41.md](docs/BASELINE_GL41.md): reference hardware, mod versions, shader config, and GL 4.1 metrics.
 - [docs/PHASE0_BENCHMARK_CHECKLIST.md](docs/PHASE0_BENCHMARK_CHECKLIST.md): single-variable test procedure and Go/No-Go matrix.
 - [docs/APPLE_SILICON_GOTCHAS.md](docs/APPLE_SILICON_GOTCHAS.md): eight verified macOS Sequoia ARM64 stability rules.
+- [docs/GLOSSARY.md](docs/GLOSSARY.md): technical glossary for graphics, macOS, and modding contributors.
 - [CONTRIBUTING.md](CONTRIBUTING.md): privacy rules, benchmark discipline, and pull request workflow.
 - [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SUPPORT.md](SUPPORT.md), and [CHANGELOG.md](CHANGELOG.md).
 

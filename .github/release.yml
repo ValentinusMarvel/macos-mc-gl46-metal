@@ -1,0 +1,37 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+    authors:
+      - dependabot[bot]
+  categories:
+    - title: Harness and Benchmarks
+      labels:
+        - area:harness
+        - benchmark-data
+    - title: Runtime and OpenGL 4.6
+      labels:
+        - area:runtime
+    - title: Native Metal Bridge
+      labels:
+        - area:native-metal
+    - title: NeoForge Mod Integration
+      labels:
+        - area:mod
+    - title: Bug Fixes
+      labels:
+        - bug
+        - regression
+    - title: Enhancements
+      labels:
+        - enhancement
+    - title: Documentation
+      labels:
+        - area:docs
+    - title: CI and Maintenance
+      labels:
+        - area:ci
+        - dependencies
+    - title: Other Changes
+      labels:
+        - "*"
