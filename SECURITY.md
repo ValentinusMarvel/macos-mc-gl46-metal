@@ -13,12 +13,9 @@ This project is currently in Phase 0 (research, benchmarking harness, and docume
 
 Do not open a public issue for security vulnerabilities or accidental credential leaks.
 
-Use **GitHub Private Vulnerability Reporting**:
-1. Open the repository **Security** tab on GitHub.
-2. Select **Report a vulnerability**.
-3. Include affected file paths, minimal reproduction steps, and impact details.
+Submit reports through [GitHub Private Vulnerability Reporting](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/security/advisories/new) with affected file paths, minimal reproduction steps, and impact details. Published advisories appear on the [Security Advisories page](https://github.com/ValentinusMarvel/macos-mc-gl46-metal/security/advisories).
 
-A maintainer will acknowledge valid reports within 72 hours and coordinate a fix before public disclosure.
+A maintainer will acknowledge valid reports within 72 hours and coordinate a fix before public disclosure. See [GitHub's private vulnerability reporting documentation](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability) for submission mechanics.
 
 ## Scope notes
 
