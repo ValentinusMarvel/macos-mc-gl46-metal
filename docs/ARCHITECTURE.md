@@ -20,7 +20,10 @@ Module boundaries stay strict so experiments remain easy to isolate and revert:
 - `runtime/` holds launch wrappers (`MallocNanoZone=0`, G1GC, C2 ARM64 guards) and `Mesa Zink + KosmicKrisp` build/override recipes (`-Dorg.lwjgl.opengl.libname`, `VK_ICD_FILENAMES`).
 - `native/` is reserved for native Metal interop code once Phase 1 profiles pinpoint a hotspot worth bypassing OpenGL for.
 - `mod/` is reserved for a thin NeoForge `1.21.1` client mod that logs graphics capabilities and optionally loads the native bridge on Apple Silicon.
-- `docs/` holds public, sanitized reference docs and benchmark protocols.
+- `tests/` contains zero-dependency standard-library unit tests covering `harness/` parsers, hygiene rules, and lab cloning safety checks.
+- `docs/` holds public, sanitized reference docs, glossary entries, and benchmark protocols.
+
+Keeping Minecraft-specific code strictly inside `mod/` ensures `harness/`, `runtime/`, and `native/` remain directly reusable for general OpenGL 4.6, Vulkan, Metal, and JVM applications on Apple Silicon (emulators, scientific visualization, CAD viewers, and indie games).
 
 ## 2. Ecosystem map (2025-2026)
 

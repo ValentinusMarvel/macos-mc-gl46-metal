@@ -1,0 +1,37 @@
+# Normalize text files to LF across Windows, macOS, and Linux
+* text=auto eol=lf
+
+# Explicit text line endings
+*.sh text eol=lf
+*.sh.example text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.cff text eol=lf
+Makefile text eol=lf
+
+# Windows scripts keep CRLF
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.tar binary
+*.jar binary
+*.jfr binary
+*.dylib binary
+*.so binary
+*.dll binary
+
+# Improved diff headers
+*.py diff=python

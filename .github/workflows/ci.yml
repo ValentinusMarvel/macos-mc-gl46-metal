@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -24,48 +26,27 @@ jobs:
       - name: Check repository privacy and style hygiene
         run: python3 harness/scripts/check_repo_hygiene.py
 
-      - name: Compile-check Python scripts
+      - name: Compile-check Python scripts and tests
         run: >
           python3 -m py_compile
           harness/scripts/mac_diag.py
           harness/scripts/run_remote_bench.py
           harness/scripts/check_repo_hygiene.py
+          tests/test_mac_diag.py
+          tests/test_run_remote_bench.py
+          tests/test_check_repo_hygiene.py
+          tests/test_clone_script.py
 
-      - name: Smoke-test Markdown report renderer
-        run: |
-          python3 - <<'PY'
-          import sys
-          sys.path.insert(0, "harness/scripts")
-          import mac_diag
-          sample = {
-              "label": "ci_synthetic",
-              "timestamp_utc": "2026-01-01T00:00:00+00:00",
-              "system": {
-                  "macos_product": "macOS",
-                  "macos_version": "15.8.3",
-                  "macos_build": "24H241",
-                  "arch": "arm64",
-                  "uptime": "up 10 mins",
-                  "memory_free_pct": 85,
-                  "swap_usage_raw": "vm.swapusage: total = 0.00M",
-                  "thermal_warning_detected": False,
-              },
-              "gpu": {
-                  "summary": {
-                      "device_utilization_pct": {"min": 75, "avg": 77.0, "max": 79},
-                  }
-              },
-          }
-          md = mac_diag.render_markdown(sample)
-          assert "ci_synthetic" in md and "77.0" in md, md
-          print("render_markdown smoke test OK")
-          PY
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
 
   shell-lint:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Check bash syntax
         run: >
@@ -84,18 +65,24 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
+      - name: Run unit tests on macOS Apple Silicon runner
+        run: python3 -m unittest discover -s tests -v
+
       - name: Run mac_diag.py smoke check on Apple Silicon runner
         run: |
           python3 harness/scripts/mac_diag.py --label ci_macos_smoke --skip-jfr --gpu-samples 1 --json-out /tmp/ci_diag.json
           python3 - <<'PY'
           import json
-          data = json.load(open("/tmp/ci_diag.json", encoding="utf-8"))
+          with open("/tmp/ci_diag.json", encoding="utf-8") as fh:
+              data = json.load(fh)
           assert data["label"] == "ci_macos_smoke"
           assert data["system"]["arch"] == "arm64"
           print("macos-15 smoke check OK:", data["system"]["macos_version"], data["system"]["arch"])

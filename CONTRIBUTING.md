@@ -8,11 +8,12 @@ Never commit private IPv4 addresses (RFC1918 or Tailscale CGNAT), Tailscale Magi
 
 Store host connection details only in a local `.env` file copied from `.env.example`.
 
-Before opening a pull request, run:
+Before opening a pull request, run `make check` or execute the checks directly:
 
 ```bash
 python3 harness/scripts/check_repo_hygiene.py
 python3 -m py_compile harness/scripts/mac_diag.py harness/scripts/run_remote_bench.py harness/scripts/check_repo_hygiene.py
+python3 -m unittest discover -s tests -v
 bash -n harness/scripts/clone_isolated_instance.sh runtime/wrappers/java-macos-safe-wrapper.sh.example
 ```
 

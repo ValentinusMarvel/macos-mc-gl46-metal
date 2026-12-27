@@ -2,6 +2,7 @@ area:harness:
   - changed-files:
       - any-glob-to-any-file:
           - "harness/**"
+          - "tests/**"
 
 area:runtime:
   - changed-files:
@@ -29,3 +30,7 @@ area:ci:
   - changed-files:
       - any-glob-to-any-file:
           - ".github/**"
+          - "Makefile"
+          - "pyproject.toml"
+          - ".editorconfig"
+          - ".gitattributes"
