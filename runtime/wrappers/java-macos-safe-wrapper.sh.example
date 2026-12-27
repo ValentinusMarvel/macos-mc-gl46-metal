@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Sanitized macOS Apple Silicon safe Java wrapper template.
+# Copy to a local path outside git tracking before setting real directories.
+
+# Mandatory on macOS Sequoia ARM64 to prevent libsystem_malloc nano-zone crash
+export MallocNanoZone=0
+
+JAVA_BIN="${MAC_JAVA_HOME:-/Users/<USER>/Library/Java/JavaVirtualMachines/zulu-21.jdk/Contents/Home}/bin/java"
+
+# Safe G1GC & C2 ARM64 compiler protection flags (avoid Generational ZGC with FerriteCore/ModernFix)
+JVM_SAFE_FLAGS=(
+  "-XX:+UseG1GC"
+  "-XX:MaxGCPauseMillis=37"
+  "-XX:InitiatingHeapOccupancyPercent=30"
+  "-XX:G1ReservePercent=15"
+  "-XX:+ParallelRefProcEnabled"
+  "-XX:ReservedCodeCacheSize=512M"
+  "-XX:CICompilerCount=2"
+  "-XX:LoopMaxUnroll=4"
+  "-XX:CompileCommand=dontinline,net.minecraft.world.level.block.BlockOcclusionCache::shouldDrawSide"
+  "-XX:CompileCommand=dontinline,net.minecraft.world.item.crafting.CraftingInput::ofPositioned"
+  "-XX:CompileCommand=dontinline,*toomanyrecipeviewers*.*"
+  "-XX:CompileCommand=dontinline,*BeltTunnelInteractionHandler::*"
+  "-XX:CompileCommand=dontinline,*EmiShapedRecipe::setRemainders"
+  "-XX:CompileCommand=dontinline,*RenderHelper::guiRender"
+  "-XX:CompileCommand=dontinline,net.minecraft.client.multiplayer.ClientLevel::doAnimateTick"
+)
+
+# ---------------------------------------------------------------------------
+# Experiment 0C (Optional): Mesa Zink + KosmicKrisp overrides
+# Uncomment ONLY when testing Experiment 0C on isolated lab instance.
+# ---------------------------------------------------------------------------
+# export VK_ICD_FILENAMES="/path/to/kosmickrisp_icd.json"
+# export MESA_LOADER_DRIVER_OVERRIDE="zink"
+# export LIBGL_KOPPER_DRI2="1"
+# JVM_GL46_FLAGS=(
+#   "-Dorg.lwjgl.opengl.libname=/path/to/libGL.dylib"
+# )
+
+exec "$JAVA_BIN" "${JVM_SAFE_FLAGS[@]}" "$@"

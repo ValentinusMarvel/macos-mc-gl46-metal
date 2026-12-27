@@ -1,0 +1,31 @@
+area:harness:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "harness/**"
+
+area:runtime:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "runtime/**"
+
+area:native-metal:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "native/**"
+
+area:mod:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "mod/**"
+
+area:docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "docs/**"
+          - "*.md"
+          - "CITATION.cff"
+
+area:ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"

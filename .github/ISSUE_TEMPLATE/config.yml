@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions (Q&A and ideas)
+    url: https://github.com/ValentinusMarvel/macos-mc-gl46-metal/discussions
+    about: Ask questions, share compatibility notes, or discuss Phase 1-3 design options.
+  - name: Phase 0 Benchmark Checklist
+    url: https://github.com/ValentinusMarvel/macos-mc-gl46-metal/blob/main/docs/PHASE0_BENCHMARK_CHECKLIST.md
+    about: Review test isolation and telemetry steps before submitting benchmark data.

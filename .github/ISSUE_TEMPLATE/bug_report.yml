@@ -1,0 +1,57 @@
+name: Bug Report
+description: Report a reproducible crash, rendering issue, or harness script bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Check `docs/APPLE_SILICON_GOTCHAS.md` first for known issues (missing `MallocNanoZone=0`, Generational ZGC crashes, `iris-flywheel-compat`, and `DistantHorizons` DSA bugs). Do not paste private IPs, usernames, or credentials.
+
+  - type: dropdown
+    id: chip
+    attributes:
+      label: Apple Silicon chip
+      options:
+        - M1 / M1 Pro / M1 Max / M1 Ultra
+        - M2 / M2 Pro / M2 Max / M2 Ultra
+        - M3 / M3 Pro / M3 Max
+        - M4 / M4 Pro / M4 Max
+        - Other / N/A
+    validations:
+      required: true
+
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS version and build
+      placeholder: "e.g. macOS 15.8.3 (24H241)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: graphics_path
+    attributes:
+      label: Graphics path
+      options:
+        - Apple OpenGL 4.1 (control)
+        - GLA (OpenGL Additions for macOS)
+        - Mesa Zink + KosmicKrisp
+        - Harness / CI script
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary and reproduction steps
+      description: State the single variable tested and exact steps to reproduce.
+      placeholder: "1. Launch create-oss-lab...\n2. ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log snippet (sanitized)
+      description: Remove home usernames, tokens, and private network addresses before posting.
+      render: text

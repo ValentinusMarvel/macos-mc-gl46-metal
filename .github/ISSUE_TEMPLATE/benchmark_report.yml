@@ -1,0 +1,72 @@
+name: Benchmark Report
+description: Submit Phase 0 Apple Silicon telemetry against the OpenGL 4.1 baseline
+title: "[Bench]: "
+labels: ["benchmark-data", "phase-0"]
+body:
+  - type: markdown
+    attributes:
+      value: Follow `docs/PHASE0_BENCHMARK_CHECKLIST.md` (isolated clone, single variable changed, 60 s warm-up, sanitized logs).
+
+  - type: dropdown
+    id: experiment
+    attributes:
+      label: Experiment path
+      options:
+        - 0A - Apple OpenGL 4.1 control
+        - 0B - GLA (OpenGL Additions for macOS)
+        - 0C - Mesa Zink + KosmicKrisp
+        - Other community run
+    validations:
+      required: true
+
+  - type: dropdown
+    id: chip
+    attributes:
+      label: Apple Silicon chip
+      options:
+        - M1 / M1 Pro / M1 Max / M1 Ultra
+        - M2 / M2 Pro / M2 Max / M2 Ultra
+        - M3 / M3 Pro / M3 Max
+        - M4 / M4 Pro / M4 Max
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: OS, RAM, display, and Java runtime
+      placeholder: "macOS 15.8.3, 16 GB, 1920x1080@60, Zulu 21.0.13 ARM64"
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Driver or mod version and SHA-256
+      placeholder: "e.g. GLA x.y.z (sha256: ...)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Telemetry summary
+      description: Include GL_VERSION/GL_RENDERER, Flywheel/Colorwheel backend, OIT/DSA status, GPU utilization, nglBufferSubData share, FPS, memory/swap, and thermal warnings.
+      placeholder: |
+        GL_VERSION:
+        GL_RENDERER:
+        Backend (colorwheel:instancing / colorwheel:indirect):
+        Is OIT supported / DSA:
+        GPU Device / Renderer / Tiler (%):
+        GPU in-use memory (MB):
+        nglBufferSubData share (%):
+        Avg FPS / frame pacing:
+        Memory free / Swap / Thermal warnings:
+    validations:
+      required: true
+
+  - type: textarea
+    id: visual_notes
+    attributes:
+      label: Shader compilation and visual notes
+      placeholder: "ComplementaryReimagined compile status, water/shadows/contraptions visual check, 5-minute stability result."

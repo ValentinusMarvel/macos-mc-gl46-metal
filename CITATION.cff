@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: macos-mc-gl46-metal
+message: "If this benchmark harness or baseline dataset helps research or engineering work, cite this repository."
+type: software
+authors:
+  - name: "Valentinus Marvel"
+    alias: "ValentinusMarvel"
+repository-code: "https://github.com/ValentinusMarvel/macos-mc-gl46-metal"
+url: "https://github.com/ValentinusMarvel/macos-mc-gl46-metal"
+license: MIT
+keywords:
+  - macos
+  - apple-silicon
+  - opengl
+  - metal
+  - vulkan
+  - mesa
+  - zink
+  - kosmickrisp
+  - minecraft
+  - neoforge
+  - benchmark

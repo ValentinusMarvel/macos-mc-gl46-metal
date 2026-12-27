@@ -1,0 +1,33 @@
+name: Feature Request
+description: Propose an improvement to harness/, runtime/, native/, mod/, or docs/
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target area
+      options:
+        - harness/
+        - runtime/
+        - native/
+        - mod/
+        - docs/
+        - .github/ (CI)
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Measured problem or motivation
+      description: Link to a benchmark report or profiler sample when proposing performance work.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change and verification plan
+    validations:
+      required: true
